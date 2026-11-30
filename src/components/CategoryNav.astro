@@ -16,7 +16,7 @@ const currentPath = Astro.url.pathname;
       <span class="section-label">{t('audience.enfants', locale)}</span>
       {kidsCategories.map((cat) => {
         const href = getLocalePath(locale, `/${getCategorySlug(cat, locale)}`);
-        const isActive = currentPath === href || currentPath.startsWith(href + '/');
+        const isActive = currentPath.startsWith(href);
         return (
           <a href={href} class:list={[{ active: isActive }]}>
             <span class="cat-icon">{categoryIcons[cat]}</span>
@@ -28,7 +28,7 @@ const currentPath = Astro.url.pathname;
       <span class="section-label">{t('audience.adultes', locale)}</span>
       {adultCategories.map((cat) => {
         const href = getLocalePath(locale, `/${getCategorySlug(cat, locale)}`);
-        const isActive = currentPath === href || currentPath.startsWith(href + '/');
+        const isActive = currentPath.startsWith(href);
         return (
           <a href={href} class:list={[{ active: isActive }]}>
             <span class="cat-icon">{categoryIcons[cat]}</span>

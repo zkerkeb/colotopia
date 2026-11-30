@@ -9,7 +9,11 @@ interface Props {
   locale: Locale;
 }
 
-const { prevUrl, nextUrl, currentPage, lastPage, locale } = Astro.props;
+const { currentPage, lastPage, locale } = Astro.props;
+// Astro rend les URL de pagination sans « / » final ; le serveur les redirigerait en 301.
+const withSlash = (url: string | undefined) => (url && !url.endsWith('/') ? `${url}/` : url);
+const prevUrl = withSlash(Astro.props.prevUrl);
+const nextUrl = withSlash(Astro.props.nextUrl);
 const prevLabel = locale === 'fr' ? '← Précédent' : '← Previous';
 const nextLabel = locale === 'fr' ? 'Suivant →' : 'Next →';
 const pageLabel = locale === 'fr' ? `Page ${currentPage} sur ${lastPage}` : `Page ${currentPage} of ${lastPage}`;

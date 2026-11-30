@@ -40,7 +40,7 @@ const {
 const fr = locale === "fr";
 const preview = await coloringPreview(image, "page");
 const catLabel = getCategoryLabel(category, locale);
-const catUrl = `${getLocalePath(locale, `/${getCategorySlug(category, locale)}`)}/`;
+const catUrl = getLocalePath(locale, `/${getCategorySlug(category, locale)}`);
 const pageUrl = `https://colotopia.com/${locale}/${getColoringBasePath(locale)}/${slug}/`;
 const collections = (await getCollections(locale)).filter((c) =>
   c.items.some((i) => i.data.slug === slug),

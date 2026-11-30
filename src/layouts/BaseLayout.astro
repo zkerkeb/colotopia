@@ -92,8 +92,8 @@ const defaultUrl = locale === 'fr' ? (canonical ?? Astro.url.href) : altUrl;
     {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {canonical && <link rel="canonical" href={canonical} />}
-    {prevUrl && <link rel="prev" href={prevUrl} />}
-    {nextUrl && <link rel="next" href={nextUrl} />}
+    {prevUrl && <link rel="prev" href={prevUrl.endsWith('/') ? prevUrl : `${prevUrl}/`} />}
+    {nextUrl && <link rel="next" href={nextUrl.endsWith('/') ? nextUrl : `${nextUrl}/`} />}
     {!noindex && <link rel="alternate" hreflang={locale} href={canonical ?? Astro.url.href} />}
     {!noindex && altUrl && <link rel="alternate" hreflang={altLocale} href={altUrl} />}
     {!noindex && defaultUrl && <link rel="alternate" hreflang="x-default" href={defaultUrl} />}

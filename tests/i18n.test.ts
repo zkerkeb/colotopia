@@ -144,16 +144,23 @@ describe('getCategorySlug()', () => {
 // getLocalePath()
 // ---------------------------------------------------------------------------
 describe('getLocalePath()', () => {
-  it('returns /fr for French with no path', () => {
-    expect(getLocalePath('fr')).toBe('/fr');
+  it('returns /fr/ for French with no path', () => {
+    expect(getLocalePath('fr')).toBe('/fr/');
   });
 
-  it('returns /en for English with no path', () => {
-    expect(getLocalePath('en')).toBe('/en');
+  it('returns /en/ for English with no path', () => {
+    expect(getLocalePath('en')).toBe('/en/');
+  });
+
+  it('never doubles the slash and leaves files, queries and anchors alone', () => {
+    expect(getLocalePath('fr', '/blog/')).toBe('/fr/blog/');
+    expect(getLocalePath('fr', '/rss.xml')).toBe('/fr/rss.xml');
+    expect(getLocalePath('en', '/search?q=cat')).toBe('/en/search?q=cat');
+    expect(getLocalePath('en', '/about#team')).toBe('/en/about#team');
   });
 
   it('appends path correctly', () => {
-    expect(getLocalePath('fr', '/categories')).toBe('/fr/categories');
+    expect(getLocalePath('fr', '/categories')).toBe('/fr/categories/');
   });
 });
 
@@ -175,23 +182,23 @@ describe('getColoringBasePath()', () => {
 // ---------------------------------------------------------------------------
 describe('legal paths', () => {
   it('getPrivacyPath returns correct FR path', () => {
-    expect(getPrivacyPath('fr')).toBe('/fr/confidentialite');
+    expect(getPrivacyPath('fr')).toBe('/fr/confidentialite/');
   });
 
   it('getPrivacyPath returns correct EN path', () => {
-    expect(getPrivacyPath('en')).toBe('/en/privacy');
+    expect(getPrivacyPath('en')).toBe('/en/privacy/');
   });
 
   it('getTermsPath returns correct FR path', () => {
-    expect(getTermsPath('fr')).toBe('/fr/conditions');
+    expect(getTermsPath('fr')).toBe('/fr/conditions/');
   });
 
   it('getTermsPath returns correct EN path', () => {
-    expect(getTermsPath('en')).toBe('/en/terms');
+    expect(getTermsPath('en')).toBe('/en/terms/');
   });
 
   it('getCategoriesPath returns correct paths', () => {
-    expect(getCategoriesPath('fr')).toBe('/fr/categories');
-    expect(getCategoriesPath('en')).toBe('/en/categories');
+    expect(getCategoriesPath('fr')).toBe('/fr/categories/');
+    expect(getCategoriesPath('en')).toBe('/en/categories/');
   });
 });

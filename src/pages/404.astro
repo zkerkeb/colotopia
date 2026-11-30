@@ -52,7 +52,7 @@ const popularCategories = [
           emoji={categoryIcons[key]}
           count={count}
           color={categoryColors[key].bg}
-          href={`${getLocalePath(locale)}/${getCategorySlug(key, locale)}/`}
+          href={getLocalePath(locale, `/${getCategorySlug(key, locale)}`)}
           locale={locale}
         />
       ))}

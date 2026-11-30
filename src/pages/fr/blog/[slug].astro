@@ -27,7 +27,7 @@ const related = allPosts
   .slice(0, 3);
 
 const breadcrumbs = [
-  { label: t('nav.home', locale), href: `/${locale}` },
+  { label: t('nav.home', locale), href: `/${locale}/` },
   { label: 'Blog', href: getBlogPath(locale) },
   { label: post.data.title },
 ];
