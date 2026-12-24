@@ -7,6 +7,7 @@ import { readFile } from 'node:fs/promises';
 import aliases from '../data/coloring-aliases.json';
 import stablePairs from '../data/translation-pairs.json';
 import { coloringAlt, optionalText } from './seo';
+import { restoreFrenchAccents } from './french-accents';
 
 /**
  * Shape expected by every page and component.
@@ -15,6 +16,7 @@ import { coloringAlt, optionalText } from './seo';
  */
 export interface ColoringData {
   title: string;
+  sourceTitle: string;
   slug: string;
   category: string;
   sourceCategory: string;
@@ -53,7 +55,7 @@ export function getFlaggedColoringPaths(): Promise<Set<string>> {
 export function getPublishableColoriages(locale: 'fr' | 'en', preserveCategoryAliases = false): Promise<ColoringEntry[]> {
   if (!cache.has(locale)) cache.set(locale, loadColoriages(locale).catch(error => { cache.delete(locale); throw error; }));
   const result = cache.get(locale)!;
-  return preserveCategoryAliases ? result.then(entries => entries.map(c => ({ ...c, data: { ...c.data, category: c.data.sourceCategory } }))) : result;
+  return preserveCategoryAliases ? result.then(entries => entries.map(c => ({ ...c, data: { ...c.data, title: c.data.sourceTitle, category: c.data.sourceCategory } }))) : result;
 }
 
 async function loadColoriages(locale: 'fr' | 'en'): Promise<ColoringEntry[]> {
@@ -80,20 +82,23 @@ async function loadColoriages(locale: 'fr' | 'en'): Promise<ColoringEntry[]> {
     const target = canonicalRows.find(item => item.slug === targetSlug);
     if (!target || cdnPng(target.imagePath) !== cdnPng(row.imagePath)) throw new Error(`Review coloring alias before publication: ${row.slug} -> ${targetSlug}`);
   }
+  const text = (value: string) => locale === 'fr' ? restoreFrenchAccents(value) : value;
+  const optional = (value: unknown) => { const kept = optionalText(value); return kept && text(kept); };
   return canonicalRows.map((row) => ({
     id: `${row.locale}/${row.slug}`,
     data: {
-      title: row.title,
+      title: text(row.title),
+      sourceTitle: row.title,
       slug: row.slug,
       category: canonicalCategory(row.categorySlug),
       sourceCategory: row.categorySlug,
       audience: row.audience,
       tags: normalizeTags(row.tagsJson),
       image: cdnPng(row.imagePath),
-      alt: coloringAlt(row.title, row.alt, row.audience),
+      alt: text(coloringAlt(row.title, row.alt, row.audience)),
       locale: row.locale,
-      seoTitle: optionalText(row.seoTitle),
-      seoDescription: optionalText(row.seoDescription),
+      seoTitle: optional(row.seoTitle),
+      seoDescription: optional(row.seoDescription),
       printable: row.printable,
       createdAt: row.createdAt ? new Date(row.createdAt).toISOString().split('T')[0] : undefined,
       updatedAt: row.updatedAt ? new Date(row.updatedAt).toISOString() : undefined,
