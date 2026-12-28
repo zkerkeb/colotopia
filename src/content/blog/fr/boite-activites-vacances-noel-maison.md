@@ -109,7 +109,7 @@ Posé debout, l'accordéon forme une rue. Ajoutez une bande chaque jour : la bou
 
 En France, on envoie ses vœux pendant tout le mois de janvier : rien ne presse. Pliez une feuille cartonnée en deux. Sur le devant, un adulte découpe une fenêtre ronde ou carrée. L'enfant dessine à l'intérieur, de façon que le dessin apparaisse dans la fenêtre quand la carte est fermée.
 
-Prévoyez trois cartes : une pour quelqu'un qui habite loin, une pour un voisin, une pour une personne de l'école. Les modèles de la collection [Cartes](/fr/cartes/) peuvent servir de décor à colorier.
+Prévoyez trois cartes : une pour quelqu'un qui habite loin, une pour un voisin, une pour une personne de l'école. Le [hibou qui distribue des cartes de vœux](/fr/coloriage/fetes-hibou-distribuant-des-cartes-de-voeux-vierges/), imprimé en petit, peut servir de décor à colorier. D'autres modèles et des phrases à recopier vous attendent dans notre guide de la [carte de vœux à fabriquer](/fr/blog/carte-de-voeux-enfant-a-fabriquer/).
 
 ### 12. Le jeu de l'oie de la famille
 
